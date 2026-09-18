@@ -18,9 +18,9 @@ stress con 600 VUs se mantuvo dentro de los SLO del taller, pero esa conclusión
 está limitada al ambiente local: H2 vive en memoria y el inyector y el servidor
 comparten computador.
 
-También quedó una mejora pendiente de observabilidad. Actuator permitió
-confirmar solicitudes y observar 213 hilos vivos durante stress, pero sus
-percentiles Prometheus no tuvieron resolución útil. Antes de atribuir una
-degradación futura a red, cola o código de negocio, se debe calibrar el
-histograma del servidor y volver a contrastar la métrica de cliente con la del
-servidor.
+La observabilidad también dejó una lección concreta. Tras calibrar el
+histograma desde 1 µs, el p95 del cliente fue 1.383 ms y el del servidor 0.425
+ms. Esta diferencia de 0.958 ms representa el recorrido y la espera anteriores
+al procesamiento. Así, ante una degradación futura se podrá separar mejor la
+cola y el transporte del tiempo de negocio; en la carga alta ya se identificó
+la creación repetida de conexiones como el cuello mitigado por HikariCP.

@@ -26,6 +26,7 @@ que un `200 OK` tenga el resultado de negocio esperado.
 |---|---:|---:|---:|---:|
 | Baseline personas | 20 VUs, 5 min | 1.512 ms | 0 % | 0 % |
 | Baseline votantes | 20 VUs, 5 min | 1.057 ms | 0 % | 0 % |
+| CI votantes | 20 VUs, 60 s | 1.383 ms | 0 % | 0 % |
 | Load con pool | 0→200 VUs, 14 min | 8.507 ms | 0 % | 0 % |
 | Stress con pool | 200→600 VUs, 10 min | 18.377 ms | 0 % | 0 % |
 

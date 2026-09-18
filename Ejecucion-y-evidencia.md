@@ -67,3 +67,11 @@ resumen compacto de k6, no un volcado masivo de muestras.
 
 Puede consultarlos en el
 [repositorio](https://github.com/MarshallGomez1103/TYVS-Taller_Pruebas_de_carga/tree/master/perf/results).
+
+## Verificación corta de las seis reglas
+
+Se ejecutó una instancia limpia en el puerto 8081 con el escenario `ci` (20
+VUs, 60 segundos) usando `register_voter_k6.js`. La corrida produjo 11,839
+solicitudes HTTP, p95 de 1.383 ms, p99 de 4.239 ms, 0 % de fallos HTTP y 0 % de
+resultados de negocio incorrectos. El resumen está en
+`summary-voters-ci.json`.

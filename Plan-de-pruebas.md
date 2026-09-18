@@ -47,9 +47,13 @@ convertir una definición del script en una medición inexistente.
 
 ## Datos, ambiente y riesgos
 
-- Datos sintéticos: `perf/data/persons.csv` y `perf/data/voters.csv`.
+- Datos sintéticos: `perf/data/persons.csv` y `perf/data/voters.csv`. El
+  segundo contiene 512 filas y las seis clases `VALID`, `INVALID`, `UNDERAGE`,
+  `INVALID_AGE`, `DEAD` y `DUPLICATED`.
 - Parametrización: cada iteración genera IDs únicos por VU e iteración para
-  evitar que duplicados contaminen los resultados.
+  evitar que duplicados contaminen los resultados. Las filas `INVALID`
+  conservan un id no positivo y las filas `DUPLICATED` crean su precondición
+  dentro de la misma iteración.
 - Ambiente: Linux local, Spring Boot, H2 en memoria y k6 en el mismo equipo.
 - Observabilidad: Actuator/Micrometer para health, solicitudes HTTP y hilos JVM.
 - Riesgo de validez externa: H2 en memoria y la coexistencia de inyector y

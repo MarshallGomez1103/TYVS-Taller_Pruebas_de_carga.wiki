@@ -20,13 +20,13 @@ conexiones. La prueba load se repitió sin cambiar el escenario y mostró:
 **Estado:** resuelto y verificado con `mvn clean verify`, health, una
 solicitud válida y la corrida load posterior al cambio.
 
-## OBS-01 — Percentiles del servidor sin resolución útil
+## OBS-01 — Resolución de percentiles del servidor
 
-Aunque Actuator expuso conteos y máximos, la exportación Prometheus no produjo
-percentiles de servidor utilizables durante la medición. Este hallazgo no
-invalida los resultados de k6, pero limita el diagnóstico cuantitativo entre
-latencia de cliente y latencia interna.
+El valor mínimo anterior concentraba la mayor parte de las respuestas de H2 en
+el primer intervalo. Al configurar un mínimo de 1 µs y máximo de 1 s, una
+corrida limpia permitió comparar p95 de k6 = 1.383 ms con p95 de Actuator =
+0.425 ms. La diferencia fue de 0.958 ms y no hubo saturación en la corrida
+corta.
 
-**Estado:** abierto como mejora de observabilidad. La acción pendiente es
-calibrar los buckets/histogramas de `http.server.requests` y validar la
-resolución en una corrida corta y aislada.
+**Estado:** resuelto y verificado. El detalle está en
+[`observability-ci.md`](https://github.com/MarshallGomez1103/TYVS-Taller_Pruebas_de_carga/blob/master/perf/results/observability-ci.md).
