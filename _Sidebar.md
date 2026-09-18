@@ -1,0 +1,7 @@
+- [Inicio](Home)
+- [Plan de pruebas](Plan-de-pruebas)
+- [Ejecución y evidencia](Ejecucion-y-evidencia)
+- [Resultados y observabilidad](Resultados-y-observabilidad)
+- [Gestión de defectos y mejoras](Gestion-de-defectos-y-mejoras)
+- [Automatización CI/CD](Automatizacion-CI-CD)
+- [Reflexión técnica](Reflexion-tecnica)
